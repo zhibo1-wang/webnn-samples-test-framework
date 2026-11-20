@@ -15,7 +15,21 @@ class StableDiffusionXlTurbo extends DeveloperPreviewSample {
     await Promise.race([
       (async () => {
         await util.waitForElementEnabled(page, pageElement.loadModelsButton);
-        await page.click(pageElement.loadModelsButton);
+        // The page ignores clicks made shortly after it loads, so click again until loading has started.
+        for (let attempt = 1; ; attempt++) {
+          await page.click(pageElement.loadModelsButton);
+          try {
+            await page.waitForFunction(
+              (selector) => document.querySelector(selector).hasAttribute("disabled"),
+              { timeout: 5000 },
+              pageElement.loadModelsButton
+            );
+            break;
+          } catch (error) {
+            if (attempt >= 5)
+              throw new Error(`${pageElement.loadModelsButton} click had no effect after ${attempt} attempts`);
+          }
+        }
         await util.waitForElementEnabled(page, pageElement.generateImageButton);
       })(),
       util.throwOnUncaughtException(page)
@@ -32,7 +46,7 @@ class StableDiffusionXlTurbo extends DeveloperPreviewSample {
             return element?.textContent.trim().match(/^\d+\.?\d*\s*ms$/);
           },
           {},
-          pageElement.totalData
+          pageElement.data4
         );
         await util.delay(1000);
       })(),
@@ -55,13 +69,19 @@ class StableDiffusionXlTurbo extends DeveloperPreviewSample {
       }
     }
 
-    const buildTime = [];
-    for (const modelName of ["textEncoder", "textEncoder2", "unet", "vae"]) {
-      buildTime.push(await page.$eval(pageElement[`${modelName}Create`], (el) => el.textContent));
+    // The per-model run times are not reliable with IO binding (UNet returns before the GPU finishes), so only
+    // the total time of generating an image is reported. run1 is cold, run2 is the average of the warm runs (images 2-4).
+    const runs = [];
+    for (let k = 1; k <= 4; k++) {
+      runs.push(await page.$eval(pageElement[`runTotal${k}`], (el) => el.textContent));
     }
-    const inferenceTime = await page.$eval(pageElement.runTotal, (el) => el.textContent);
-
-    const result = { all: { buildTime, inferenceTime } };
+    // build is the total session create (compile) time of all models
+    let build = 0;
+    for (const name of ["textEncoder", "textEncoder2", "unet", "vae", "safetyChecker"]) {
+      const time = Number(await page.$eval(pageElement[`${name}Create`], (el) => el.textContent.trim()));
+      if (Number.isFinite(time)) build += time;
+    }
+    const result = { total: { build: build.toFixed(2), run1: Number(runs[0]).toFixed(2), run2: util.calculateAverage(runs.slice(1)) } };
     console.log(result);
     return result;
   }
