@@ -65,7 +65,7 @@ const executeTestModule = async ({ config, sampleName, source, backend, dataType
     console.error(`Error occurred when testing '${sampleName}':`, error.message);
   } finally {
     // kill browser after each sample test execution to ensure the memory is freed
-    util.killBrowserProcess(config);
+    await util.killBrowserProcess(config);
   }
 };
 
@@ -101,7 +101,7 @@ program.action(async ({ config: configPath, filters, browserDir, userDataDir }) 
     filters = expanded;
   }
 
-  util.killBrowserProcess(config);
+  await util.killBrowserProcess(config);
   config.browserAppPath = browserDir ?? config.browserAppPath;
   config.browserUserDataPath = userDataDir ?? config.browserUserDataPath;
   // If the user data dir is not overridden by CLI, clean up the default temporary user data dir before the tests
