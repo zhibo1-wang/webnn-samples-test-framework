@@ -35,6 +35,7 @@ class StableDiffusion15 extends DeveloperPreviewSample {
       ]);
 
       await util.delay(1000);
+      await util.saveScreenshot(page, `${this.source}_${this.sample}_${backend}_${dataType}_${model}_run${i + 1}`);
 
       // Step 3: Collect results
       for (const subModel of ["textEncoder", "unet", "vaeDecoder", "safetyChecker"]) {

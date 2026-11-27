@@ -53,6 +53,8 @@ class StableDiffusionTurbo extends DeveloperPreviewSample {
         util.throwOnUncaughtException(page)
       ]);
 
+      await util.saveScreenshot(page, `${this.source}_${this.sample}_${backend}_${dataType}_${model}_run${i + 1}`);
+
       // Verify similarity
       const threshold = 75;
       for (let index = 0; index < 4; index++) {
