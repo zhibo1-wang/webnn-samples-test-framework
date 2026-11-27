@@ -368,12 +368,12 @@ program
     const config = { backend, browser, ...filterSamplesWithDevices(ORIGINAL_CONFIG, devices) };
     const enableWebNN = "--enable-features=WebMachineLearningNeuralNetwork";
     if (backend === "ot") {
-      config.browserArgs = [enableWebNN];
+      config.browserArgs.push(enableWebNN);
     } else if (backend === "litert") {
-      config.browserArgs = [
+      config.browserArgs.push(
         "--enable-features=WebMachineLearningNeuralNetwork,WebNNLiteRTGpuInRenderer",
         "--disable-features=WebNNOnnxRuntime"
-      ];
+      );
     } else if (backend === "openvino-plugin") {
       ovepPath ??= `${ortPath}\\onnxruntime_providers_openvino_plugin.dll`;
       console.log(`Using ONNX Runtime: ${ortPath}\nOpenVINO EP: ${ovepPath}\nWebGPU EP: ${webgpuEpPath}`);
