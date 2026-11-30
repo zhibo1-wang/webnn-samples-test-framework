@@ -14,7 +14,7 @@ const tests = {
   "samples-selfie-segmentation-fp32-general": "samples.selfie-segmentation.npu.fp32.general",
   "samples-notepad": "samples.notepad.npu._._",
   "developer-preview-stable-diffusion-1-5-fp16": "developer-preview.stable-diffusion-1-5.npu.fp16.textEncoder-run-1",
-  "developer-preview-stable-diffusion-turbo-fp16": "developer-preview.stable-diffusion-turbo.npu.fp16.textEncoder",
+  "developer-preview-stable-diffusion-turbo-fp16": "developer-preview.stable-diffusion-turbo.npu.fp16.textEncoder-run-1",
   "developer-preview-segment-anything-fp16": "developer-preview.segment-anything.npu.fp16.encoder",
   "developer-preview-whisper-base-fp16": "developer-preview.whisper-base.npu.fp16.encoder",
   "developer-preview-image-classification-fp16": "developer-preview.image-classification.npu.fp16.mobilenet-v2"

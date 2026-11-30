@@ -229,8 +229,7 @@ const ORIGINAL_CONFIG = {
     },
     "stable-diffusion-turbo": {
       gpu: { fp16: ["all"] },
-      npu: { fp16: ["all"] },
-      rounds: 2
+      npu: { fp16: ["all"] }
     },
     "stable-diffusion-xl-turbo": {
       cpu: { fp16: ["all"] },
