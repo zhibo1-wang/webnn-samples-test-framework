@@ -66,7 +66,7 @@ class BaseSample {
     }
 
     console.log(`${this.source} ${this.sample} ${backend} ${dataType} ${model} testing...`);
-    const screenshotFilename = `${this.source}_${this.sample}_${backend}_${dataType}_${model}`;
+    const screenshotFilename = `${this.source}_${this.resultKey || this.sample}_${backend}_${dataType}_${model}`;
     let browser = null;
     let page = null;
     let stopWatching = null;
