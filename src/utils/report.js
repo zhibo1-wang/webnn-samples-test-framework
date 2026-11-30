@@ -92,7 +92,7 @@ async function renderResultsAsHTML(data) {
   });
   return engine
     .renderFile("mail.liquid", {
-      header: env.emailService.header,
+      header: env.emailService.header?.replaceAll("{date}", util.getRunId().slice(0, 8)),
       failed: failuresSamples.length,
       total: new Set([
         ...Object.keys(result),
