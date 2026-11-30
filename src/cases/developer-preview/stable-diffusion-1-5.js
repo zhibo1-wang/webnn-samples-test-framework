@@ -36,6 +36,17 @@ class StableDiffusion15 extends DeveloperPreviewSample {
 
       await util.delay(1000);
 
+      // Verify the image is not blank (e.g. the flat gray output of broken inference)
+      const canvasName = `stable-diffusion-1-5-generation-round${i}`;
+      const { canvasPath } = await util.saveCanvasImage(page, pageElement.imgCanvas, canvasName);
+      const { stdDev, dominant, colors } = await util.checkImageNotBlank(canvasPath);
+      console.log(
+        `The image ${canvasName} has stdDev ${stdDev.toFixed(1)}, dominant color ${(dominant * 100).toFixed(1)}%, ${colors} colors`
+      );
+      if (stdDev < 10 || dominant > 0.9) {
+        throw new Error(`The generated image is blank or flat. Please review the image at: ${canvasPath}`);
+      }
+
       // Step 3: Collect results
       for (const subModel of ["textEncoder", "unet", "vaeDecoder", "safetyChecker"]) {
         const modelKey = this.sampleConfig.rounds > 1 ? `${subModel}-run-${i + 1}` : subModel;

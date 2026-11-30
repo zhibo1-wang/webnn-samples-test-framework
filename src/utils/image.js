@@ -124,8 +124,33 @@ async function checkImageGeneration(imagePath, sampleName = "stable-diffusion-tu
   return await compareImagesHistogram(imagePath);
 }
 
+// Detects blank/flat outputs (e.g. all-gray) without needing a reference image.
+async function checkImageNotBlank(imagePath) {
+  const img = await loadImage(imagePath);
+  const canvas = createCanvas(img.width, img.height);
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(img, 0, 0, img.width, img.height);
+  const data = ctx.getImageData(0, 0, img.width, img.height).data;
+  const pixels = data.length / 4;
+  const bins = new Map();
+  let sum = 0;
+  let sumSq = 0;
+  for (let i = 0; i < data.length; i += 4) {
+    const luma = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+    sum += luma;
+    sumSq += luma * luma;
+    const bin = ((data[i] >> 4) << 8) | ((data[i + 1] >> 4) << 4) | (data[i + 2] >> 4);
+    bins.set(bin, (bins.get(bin) || 0) + 1);
+  }
+  const mean = sum / pixels;
+  const stdDev = Math.sqrt(Math.max(0, sumSq / pixels - mean * mean));
+  const dominant = Math.max(...bins.values()) / pixels;
+  return { stdDev, dominant, colors: bins.size };
+}
+
 module.exports = {
   saveCanvasImage,
+  checkImageNotBlank,
   compareImages,
   checkImageGeneration
 };
