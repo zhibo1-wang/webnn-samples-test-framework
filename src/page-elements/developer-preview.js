@@ -2,6 +2,7 @@ const pageElements = {
   "stable-diffusion-1-5": {
     loadModelsButton: "#load_models",
     generateImageButton: "#generate_next_image",
+    imgCanvas: "#canvas",
     progressBarLabel: "#progress-bar-label",
     progressBarLabelInference: "#progress-bar-label-inference",
     alertWaring: "#info",
