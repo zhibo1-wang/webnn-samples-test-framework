@@ -75,7 +75,13 @@ class StableDiffusionXlTurbo extends DeveloperPreviewSample {
     for (let k = 1; k <= 4; k++) {
       runs.push(await page.$eval(pageElement[`runTotal${k}`], (el) => el.textContent));
     }
-    const result = { total: { run1: Number(runs[0]).toFixed(2), run2: util.calculateAverage(runs.slice(1)) } };
+    // build is the total session create (compile) time of all models
+    let build = 0;
+    for (const name of ["textEncoder", "textEncoder2", "unet", "vae", "safetyChecker"]) {
+      const time = Number(await page.$eval(pageElement[`${name}Create`], (el) => el.textContent.trim()));
+      if (Number.isFinite(time)) build += time;
+    }
+    const result = { total: { build: build.toFixed(2), run1: Number(runs[0]).toFixed(2), run2: util.calculateAverage(runs.slice(1)) } };
     console.log(result);
     return result;
   }
