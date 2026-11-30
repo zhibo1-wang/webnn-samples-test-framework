@@ -35,6 +35,7 @@ class StableDiffusion15 extends DeveloperPreviewSample {
       ]);
 
       await util.delay(1000);
+      await util.saveScreenshot(page, `${this.source}_${this.sample}_${backend}_${dataType}_${model}_run${i + 1}`);
 
       // Verify the image is not blank (e.g. the flat gray output of broken inference)
       const canvasName = `stable-diffusion-1-5-generation-round${i}`;
