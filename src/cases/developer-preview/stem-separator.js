@@ -128,6 +128,7 @@ class StemSeparator extends DeveloperPreviewSample {
             realtime: parseFloat(resultText.match(/([\d.]+)×\s*realtime/)[1])
           };
           console.log(`Test results ${name}: `, exampleResults[name]);
+          await util.saveScreenshot(page, `${this.source}_${this.sample}_${backend}_${dataType}_${model}_${name}`);
 
           // download the stems (captured, not saved) and measure their level over time
           await page.evaluate(() => {
