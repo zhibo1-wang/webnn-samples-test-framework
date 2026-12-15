@@ -370,7 +370,7 @@ program
       config.browserArgs.push(enableWebNN);
     } else if (backend === "litert") {
       config.browserArgs.push(
-        "--enable-features=WebMachineLearningNeuralNetwork,WebNNLiteRTGpuInRenderer",
+        "--enable-features=WebMachineLearningNeuralNetwork,WebNNLiteRTUseIrModel",
         "--disable-features=WebNNOnnxRuntime"
       );
     } else if (backend === "openvino-plugin") {
