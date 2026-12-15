@@ -12,9 +12,9 @@ const pageElement = {
   backendText: "//span[text()='Backend']", // xpath selector
   wasm: "#polyfill_cpu",
   webgl: "#polyfill_gpu",
-  cpu: "#webnn_cpu",
-  gpu: "#webnn_gpu",
-  npu: "#webnn_npu",
+  cpu: "#cpu",
+  gpu: "#gpu",
+  npu: "#npu",
   // model
   mobileNetV2: "#mobilenet",
   squeezeNet: "#squeezenet",

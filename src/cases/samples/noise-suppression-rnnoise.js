@@ -9,7 +9,7 @@ class NoiseSuppressionRNNoiseSample extends WebNNSample {
 
   async run(page, backend, dataType, model) {
     await page.waitForSelector(`::-p-xpath(${pageElement.backendText})`);
-    await util.clickElementIfEnabled(page, pageElement[backend]);
+    await util.clickElementIfEnabled(page, `#webnn_${backend}`);
 
     await Promise.race([
       page.waitForSelector(`::-p-xpath(${pageElement.readyText})`, { visible: true }),
