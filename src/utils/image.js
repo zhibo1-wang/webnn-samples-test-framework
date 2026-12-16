@@ -2,7 +2,7 @@ const fs = require("fs");
 const path = require("path");
 const { createCanvas, Image, loadImage } = require("canvas");
 const { ensureDir, outDir } = require("./fs");
-const { getTimestamp } = require("./common");
+const { getRunId } = require("./common");
 
 async function saveCanvasImage(page, canvas_element, filename) {
   try {
@@ -16,9 +16,9 @@ async function saveCanvasImage(page, canvas_element, filename) {
     const base64Data = canvasDataURL.replace(/^data:image\/png;base64,/, "");
     const buffer = Buffer.from(base64Data, "base64");
 
-    // save image
-    const timestamp = getTimestamp();
-    const canvasPath = `${outDir}/${timestamp}/canvas_image/${filename}.png`;
+    // save image in the folder of this run, so that other runs of the day do not overwrite it
+    const runId = getRunId();
+    const canvasPath = `${outDir}/${runId.slice(0, 8)}/${runId}/canvas_image/${filename}.png`;
     ensureDir(path.dirname(canvasPath));
     fs.writeFileSync(canvasPath, buffer);
 
