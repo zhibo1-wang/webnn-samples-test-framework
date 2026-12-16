@@ -17,7 +17,7 @@ class FacialLandmarkDetectionSample extends WebNNSample {
 
     await page.waitForSelector(`::-p-xpath(${pageElement.backendText})`);
 
-    const elementsToClick = [pageElement[backend], pageElement[facialLandmark], pageElement[modelName]];
+    const elementsToClick = [pageElement[backend], pageElement[dataType], pageElement[facialLandmark], pageElement[modelName]];
     for (const selector of elementsToClick) {
       await util.clickElementIfEnabled(page, selector);
       await util.delay(1000);

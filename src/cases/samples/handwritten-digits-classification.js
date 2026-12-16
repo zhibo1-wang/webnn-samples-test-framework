@@ -10,6 +10,7 @@ class HandwrittenDigitsClassificationSample extends WebNNSample {
   async run(page, backend, dataType, model) {
     await page.waitForSelector(`::-p-xpath(${pageElement.backendText})`);
     await util.clickElementIfEnabled(page, pageElement[backend]);
+    await util.clickElementIfEnabled(page, pageElement[dataType]);
 
     await Promise.race([
       page.waitForSelector(pageElement.handwrittenDigitsBuildTime, {

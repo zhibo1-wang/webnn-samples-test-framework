@@ -28,7 +28,7 @@ async function semanticSegmentationTest({ config, backend, dataType, model } = {
       // wait for page text display
       await page.waitForSelector(`::-p-xpath(${pageElement.backendText})`);
       // choose backend and model
-      const elementsToClick = [pageElement[backend], pageElement[model]];
+      const elementsToClick = [pageElement[backend], pageElement[dataType], pageElement[model]];
       for (const selector of elementsToClick) {
         await util.clickElementIfEnabled(page, selector);
         await util.delay(1000);

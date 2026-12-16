@@ -16,7 +16,7 @@ class FastStyleTransferSample extends WebNNSample {
     await page.waitForSelector(`::-p-xpath(${pageElement.backendText})`);
 
     for (const example of this.config[this.source][this.sample].examples) {
-      const elementsToClick = [pageElement[backend], pageElement[example]];
+      const elementsToClick = [pageElement[backend], pageElement[dataType], pageElement[example]];
       for (const selector of elementsToClick) {
         await util.clickElementIfEnabled(page, selector);
       }
