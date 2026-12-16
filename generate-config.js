@@ -93,6 +93,7 @@ const ORIGINAL_CONFIG = {
         fp32: ["faceNetSsdMobileNetV2Face"]
       },
       gpu: {
+        fp16: ["faceNetSsdMobileNetV2Face"],
         fp32: ["faceNetSsdMobileNetV2Face"]
       },
       npu: {
@@ -104,6 +105,7 @@ const ORIGINAL_CONFIG = {
         fp32: ["simpleCnnSsdMobileNetV2Face"]
       },
       gpu: {
+        fp16: ["simpleCnnSsdMobileNetV2Face"],
         fp32: ["simpleCnnSsdMobileNetV2Face"]
       },
       npu: {
@@ -116,6 +118,7 @@ const ORIGINAL_CONFIG = {
         fp32: ["fastStyleTransfer"]
       },
       gpu: {
+        fp16: ["fastStyleTransfer"],
         fp32: ["fastStyleTransfer"]
       },
       npu: {
@@ -125,7 +128,7 @@ const ORIGINAL_CONFIG = {
     "handwritten-digits-classification": {
       rounds: 3,
       cpu: { fp32: ["leNet"] },
-      gpu: { fp32: ["leNet"] },
+      gpu: { fp16: ["leNet"], fp32: ["leNet"] },
       npu: { fp16: ["leNet"] }
     },
     "image-classification": {
@@ -159,7 +162,7 @@ const ORIGINAL_CONFIG = {
     },
     "semantic-segmentation": {
       cpu: { fp32: ["deepLabV3MobileNetV2"] },
-      gpu: { fp32: ["deepLabV3MobileNetV2"] },
+      gpu: { fp16: ["deepLabV3MobileNetV2"], fp32: ["deepLabV3MobileNetV2"] },
       npu: { fp16: ["deepLabV3MobileNetV2"] }
     },
     "noise-suppression-nsnet2": {
