@@ -56,6 +56,7 @@ async function semanticSegmentationTest({ config, backend, dataType, model } = {
       _.set(results, [sample, backend, dataType, model, "inferenceTime"], pageResults.inferenceTime);
 
       console.log("Test Results: ", pageResults);
+      await util.saveScreenshot(page, screenshotFilename);
     } catch (error) {
       if (page) {
         await util.saveScreenshot(page, screenshotFilename);
