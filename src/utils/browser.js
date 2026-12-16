@@ -80,7 +80,8 @@ async function launchBrowser(config, timeoutMultiplier = 1) {
   const { browserPath, userDataDir } = getBrowserPath(config);
   return await puppeteer.launch({
     headless: config.headless,
-    defaultViewport: null,
+    // Scheduled runs have no real display, so do not depend on the window size of the (virtual) screen
+    defaultViewport: { width: 1920, height: 1080, deviceScaleFactor: 1 },
     args: getBrowserArgs(config),
     executablePath: browserPath,
     ignoreHTTPSErrors: true,
